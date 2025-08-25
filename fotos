@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polaroid Express</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #ff6f61;
+      color: white;
+      padding: 20px 0;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .prices table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 80%;
+      max-width: 500px;
+    }
+
+    .prices th, .prices td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+
+    .prices th {
+      background-color: #ff6f61;
+      color: white;
+    }
+
+    .order-form {
+      margin-top: 30px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .order-form label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .order-form input, .order-form select, .order-form button {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e65b50;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px 0;
+      background-color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Polaroid Express</h1>
+  <p>Impressão rápida e com qualidade das suas fotos!</p>
+</header>
+
+<div class="container">
+  <section class="prices">
+    <h2>Tabela de Preços</h2>
+    <table>
+      <tr>
+        <th>Quantidade</th>
+        <th>Preço</th>
+      </tr>
+      <tr>
+        <td>1 Foto</td>
+        <td>R$ 2,00</td>
+      </tr>
+      <tr>
+        <td>4 Fotos</td>
+        <td>R$ 5,00</td>
+      </tr>
+      <tr>
+        <td>8 Fotos</td>
+        <td>R$ 9,00</td>
+      </tr>
+      <tr>
+        <td>12 Fotos</td>
+        <td>R$ 13,00</td>
+      </tr>
+      <tr>
+        <td>20 Fotos</td>
+        <td>R$ 20,00</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="order-form">
+    <h2>Faça seu Pedido</h2>
+    <form id="pedidoForm">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" required>
+
+      <label for="quantidade">Quantidade de Fotos:</label>
+      <select id="quantidade">
+        <option value="1">1 Foto</option>
+        <option value="4">4 Fotos</option>
+        <option value="8">8 Fotos</option>
+        <option value="12">12 Fotos</option>
+        <option value="20">20 Fotos</option>
+      </select>
+
+      <button type="submit">Enviar Pedido</button>
+    </form>
+    <p id="resposta"></p>
+  </section>
+</div>
+
+<footer>
+  <p>Polaroid Express &copy; 2025</p>
+</footer>
+
+<script>
+  const form = document.getElementById('pedidoForm');
+  const resposta = document.getElementById('resposta');
+
+  const precos = {
+    1: 2.00,
+    4: 5.00,
+    8: 9.00,
+    12: 13.00,
+    20: 20.00
+  };
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value;
+    const quantidade = parseInt(document.getElementById('quantidade').value);
+    const valor = precos[quantidade];
+    resposta.textContent = `Olá ${nome}, o total do seu pedido é R$ ${valor.toFixed(2)}. Obrigado!`;
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
